@@ -1,6 +1,6 @@
 import { useRef, useCallback } from 'react';
 import 'devextreme/dist/css/dx.common.css';
-import 'devextreme/dist/css/dx.light.css';
+import 'devextreme/dist/css/dx.fluent-next.blue.light.css';
 import './App.css';
 
 import DataGrid, {
@@ -19,7 +19,7 @@ import { exportDataGrid } from 'devextreme/excel_exporter';
 import notify from 'devextreme/ui/notify';
 import DataSource from 'devextreme/data/data_source';
 import ArrayStore from 'devextreme/data/array_store';
-import * as ExcelJS from 'exceljs';
+import * as ExcelJS from 'devextreme-exceljs-fork';
 import { data } from './data';
 import type { EmployeeData } from './data';
 
