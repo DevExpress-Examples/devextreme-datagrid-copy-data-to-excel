@@ -1,21 +1,21 @@
-import { Component, ViewChild, ChangeDetectionStrategy } from '@angular/core';
-import {DxDataGridComponent, DxDataGridTypes, DxDataGridModule} from 'devextreme-angular/ui/data-grid';
+import { Component, viewChild } from '@angular/core';
+import { DxDataGridComponent, DxDataGridModule } from 'devextreme-angular';
+import type { DxDataGridTypes } from 'devextreme-angular/ui/data-grid';
 import ArrayStore from 'devextreme/data/array_store';
 import DataSource from 'devextreme/data/data_source';
 import notify from 'devextreme/ui/notify';
 import { exportDataGrid } from 'devextreme/excel_exporter';
-import * as ExcelJS from 'exceljs';
+import * as ExcelJS from 'devextreme-exceljs-fork';
 import { data, type EmployeeData } from '../data';
 
 @Component({
   selector: 'app-root',
   imports: [DxDataGridModule],
   templateUrl: './app.component.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./app.component.scss'],
 })
 export class AppComponent {
-  @ViewChild('grid', { static: false }) grid!: DxDataGridComponent;
+  readonly grid = viewChild.required<DxDataGridComponent>('grid');
 
   dataSource: DataSource<EmployeeData, string>;
 
@@ -73,7 +73,7 @@ export class AppComponent {
     const sheet = workbook.addWorksheet('dummy');
     let str = '';
 
-    const gridInstance = this.grid.instance;
+    const gridInstance = this.grid().instance;
     let col = gridInstance.getVisibleColumns();
 
     // Filter exportable columns and get the last column
