@@ -70,7 +70,7 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue';
 import 'devextreme/dist/css/dx.common.css';
-import 'devextreme/dist/css/dx.light.css';
+import 'devextreme/dist/css/dx.fluent-next.blue.light.css';
 import DxDataGrid, {
   DxEditing,
   DxColumn,
@@ -85,7 +85,7 @@ import DataSource from 'devextreme/data/data_source';
 import ArrayStore from 'devextreme/data/array_store';
 import { exportDataGrid } from 'devextreme/excel_exporter';
 import notify from 'devextreme/ui/notify';
-import * as ExcelJS from 'exceljs';
+import * as ExcelJS from 'devextreme-exceljs-fork';
 import { data, type EmployeeData } from '../data';
 
 const gridRef = ref<DxDataGrid | null>(null);
