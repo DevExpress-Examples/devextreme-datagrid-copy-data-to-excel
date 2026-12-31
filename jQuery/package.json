@@ -23,6 +23,7 @@
   "dependencies": {
     "devextreme": "26.2.3",
     "devextreme-dist": "26.2.3",
+    "devextreme-exceljs-fork": "^6.0.1",
     "jquery": "^3.7.1"
   },
   "type": "module"
